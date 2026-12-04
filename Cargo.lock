@@ -1198,6 +1198,7 @@ dependencies = [
 [[package]]
 name = "nu-color-config"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "nu-ansi-term",
  "nu-engine",
@@ -1209,6 +1210,7 @@ dependencies = [
 [[package]]
 name = "nu-config"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "derive_more",
  "dirs",
@@ -1220,6 +1222,7 @@ dependencies = [
 [[package]]
 name = "nu-derive-value"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "heck",
  "proc-macro-error3",
@@ -1231,6 +1234,7 @@ dependencies = [
 [[package]]
 name = "nu-engine"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "fancy-regex",
  "log",
@@ -1244,6 +1248,7 @@ dependencies = [
 [[package]]
 name = "nu-experimental"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "itertools",
  "thiserror 2.0.21",
@@ -1252,6 +1257,7 @@ dependencies = [
 [[package]]
 name = "nu-glob"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "anyhow",
  "nu-experimental",
@@ -1262,6 +1268,7 @@ dependencies = [
 [[package]]
 name = "nu-json"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "nu-utils",
  "num-traits",
@@ -1272,6 +1279,7 @@ dependencies = [
 [[package]]
 name = "nu-path"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "dirs",
  "omnipath",
@@ -1282,6 +1290,7 @@ dependencies = [
 [[package]]
 name = "nu-plugin"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "log",
  "nix",
@@ -1296,6 +1305,7 @@ dependencies = [
 [[package]]
 name = "nu-plugin-core"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "interprocess",
  "log",
@@ -1311,6 +1321,7 @@ dependencies = [
 [[package]]
 name = "nu-plugin-protocol"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "nu-protocol",
  "nu-utils",
@@ -1323,6 +1334,7 @@ dependencies = [
 [[package]]
 name = "nu-protocol"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "brotli",
  "bstr",
@@ -1365,6 +1377,7 @@ dependencies = [
 [[package]]
 name = "nu-system"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "itertools",
  "libc",
@@ -1382,6 +1395,7 @@ dependencies = [
 [[package]]
 name = "nu-utils"
 version = "0.117.1"
+source = "git+https://github.com/nushell/nushell?branch=main#af8b178e03eaca3882e2dbbf7a04c85c06f0bb0b"
 dependencies = [
  "crossterm",
  "crossterm_winapi",
