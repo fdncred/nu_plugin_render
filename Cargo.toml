@@ -32,6 +32,14 @@ libc = "0.2.191"
 [target."cfg(windows)".dependencies]
 windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_Console", "Win32_System_Threading"] }
 
+# Build against the local nushell checkout so the plugin matches a `nu` built from main.
+# Remove before a release: CI has no `../nushell`, and released plugins target released nu.
+[patch.crates-io]
+nu-color-config = { path = "../nushell/crates/nu-color-config" }
+nu-plugin = { path = "../nushell/crates/nu-plugin" }
+nu-protocol = { path = "../nushell/crates/nu-protocol" }
+nu-utils = { path = "../nushell/crates/nu-utils" }
+
 # The profile that 'dist' will build with
 [profile.dist]
 inherits = "release"
