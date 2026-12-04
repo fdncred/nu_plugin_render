@@ -23,11 +23,14 @@ Three modules talk to the terminal:
   back to `table`. The plugin keeps the answers, so later calls only read
   the window's size and never read from the terminal.
 - `kitty` writes each band with `C=1`, after newlines make room, so the
-  screen scrolls before the image goes up. If the terminal read the
-  temporary file during the probe, it runs on this machine, and each band
-  goes as raw RGBA in a temporary file with `f=32,t=t`. The terminal reads
-  the file and deletes it. Otherwise each band goes inline as base64 PNG,
-  with `f=100`.
+  screen scrolls before the image goes up. After the last band the cursor
+  stays on the image's last row, one column in, so the prompt goes below
+  the image whether or not Nushell ends the output with a newline. It adds
+  none after a stream, such as one a `display_output` hook returns. If the
+  terminal read the temporary file during the probe, it runs on this
+  machine, and each band goes as raw RGBA in a temporary file with
+  `f=32,t=t`. The terminal reads the file and deletes it. Otherwise each
+  band goes inline as base64 PNG, with `f=100`.
 - `sixel` is for a terminal that has no kitty graphics, lists sixel in its
   device attributes and reports its cell size. It sends the whole drawing as
   one image, pixel for pixel. When the terminal reports its background,
