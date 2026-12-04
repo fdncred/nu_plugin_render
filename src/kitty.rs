@@ -88,7 +88,11 @@ pub fn temp_file(rgba: &[u8], width: u32, height: u32) -> Result<Payload, String
 /// room with newlines, so the screen has already scrolled and every
 /// terminal leaves the cursor in the same place. After it, the cursor moves
 /// below the image, except after the `last` band, where it stays on the
-/// image's last row because nushell ends the output with a newline.
+/// image's last row, one column in. Nushell adds a newline after a value
+/// but none after a stream, such as one a `display_output` hook returns.
+/// With the newline, the cursor goes below the image. Without it, the
+/// prompt starts a new line itself, since the cursor isn't at column 0. At
+/// column 0 the prompt would draw over the image's last row.
 pub fn place(payload: &Payload, columns: u32, rows: u32, last: bool, out: &mut String) {
     let rows = rows.max(1);
     for _ in 0..rows {
@@ -126,6 +130,9 @@ pub fn place(payload: &Payload, columns: u32, rows: u32, last: bool, out: &mut S
         let _ = write!(out, "\x1b[{down}B");
     }
     out.push('\r');
+    if last {
+        out.push_str("\x1b[C");
+    }
 }
 
 #[cfg(test)]
@@ -143,10 +150,10 @@ mod tests {
     }
 
     #[test]
-    fn last_band_stays_on_its_last_row() {
+    fn last_band_stays_on_its_last_row_one_column_in() {
         let mut out = String::new();
-        place(&Payload::Png(vec![1, 2, 3]), 4, 1, true, &mut out);
-        assert!(out.ends_with("\x1b\\\r"));
+        place(&Payload::Png(vec![1, 2, 3]), 4, 3, true, &mut out);
+        assert!(out.ends_with("\x1b\\\x1b[2B\r\x1b[C"));
     }
 
     #[test]
@@ -161,7 +168,7 @@ mod tests {
         let name = BASE64.encode("/tmp/tty-graphics-protocol-x");
         assert_eq!(
             out,
-            format!("\n\x1b[1A\r\x1b_Ga=T,q=2,C=1,c=1,r=1,f=32,s=16,v=32,t=t;{name}\x1b\\\r")
+            format!("\n\x1b[1A\r\x1b_Ga=T,q=2,C=1,c=1,r=1,f=32,s=16,v=32,t=t;{name}\x1b\\\r\x1b[C")
         );
     }
 }
