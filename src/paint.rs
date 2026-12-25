@@ -577,14 +577,12 @@ impl Painter<'_, '_> {
         let (left, right, bottom) = (x, x + block.width, y + block.height);
         // The topmost line: the frame's top, or with the header on it, a
         // line through the header's middle.
-        let top_line = (border.top || block.header_on_line).then(|| {
-            if block.header_on_line {
-                y + block.header_height / 2.0
-            } else {
-                y + weight / 2.0
-            }
+        let top_line = (border.top || block.header_on_line).then_some(if block.header_on_line {
+            y + block.header_height / 2.0
+        } else {
+            y + weight / 2.0
         });
-        let bottom_line = border.bottom.then(|| bottom - weight / 2.0);
+        let bottom_line = border.bottom.then_some(bottom - weight / 2.0);
 
         // Where horizontal lines run: across, or broken between columns.
         let gap = 2.0 * lw;

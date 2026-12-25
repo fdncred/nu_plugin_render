@@ -55,8 +55,8 @@ Every picture in this README is `render --png -w 90` output.
 
 ## Install
 
-`render` is built against `nu-plugin` 0.117.0, so it loads in Nushell
-0.117.x.
+`render` is built against `nu-plugin` 0.118.0, so it loads in Nushell
+0.118.x.
 
 Each [release](https://github.com/fdncred/nu_plugin_render/releases) has
 binaries for macOS, Linux and Windows, on x86_64 and ARM64.

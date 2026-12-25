@@ -1,6 +1,6 @@
 [package]
 name = "nu_plugin_render"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "A Nushell plugin that draws tables as pictures in the terminal, with kitty graphics or sixel"
 license = "MIT"
@@ -18,28 +18,19 @@ fontdb = "0.24.0"
 icy_sixel = "0.7.0"
 lscolors = "0.21.0"
 nu-ansi-term = "0.50.3"
-nu-color-config = "0.117.0"
-nu-plugin = "0.117.0"
-nu-protocol = "0.117.0"
-nu-utils = "0.117.0"
+nu-color-config = "0.118.0"
+nu-plugin = "0.118.0"
+nu-protocol = "0.118.0"
+nu-utils = "0.118.0"
 png = "0.18.1"
-swash = "0.2.10"
+swash = "0.2.11"
 unicode-width = "0.2.3"
 
 [target."cfg(unix)".dependencies]
-libc = "0.2.191"
+libc = "0.2.192"
 
 [target."cfg(windows)".dependencies]
-windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_Console", "Win32_System_Threading"] }
-
-# Build against nushell's main branch so the plugin matches a `nu` built from main.
-# Cargo.lock pins the commit; `cargo update -p nu-protocol` moves it forward. Remove before a
-# release: released plugins target released nu.
-[patch.crates-io]
-nu-color-config = { git = "https://github.com/nushell/nushell", branch = "main" }
-nu-plugin = { git = "https://github.com/nushell/nushell", branch = "main" }
-nu-protocol = { git = "https://github.com/nushell/nushell", branch = "main" }
-nu-utils = { git = "https://github.com/nushell/nushell", branch = "main" }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_Console", "Win32_System_Threading"] }
 
 # The profile that 'dist' will build with
 [profile.dist]
